@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>热量账本 · 手机使用指南</title>
+<meta name="theme-color" content="#07c160">
+<link rel="icon" href="icons/favicon.png">
+<style>
+  :root {
+    --text: #1f2329;
+    --muted: #6b7280;
+    --line: #e8ebef;
+    --green: #07c160;
+    --soft: #f6fbf8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0 20px 80px;
+    background: #fff;
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    font-size: 16px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  .doc { max-width: 700px; margin: 0 auto; padding-top: 36px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 14px; }
+  .brand img { width: 28px; height: 28px; border-radius: 8px; }
+  h1 { margin: 14px 0 12px; font-size: 28px; line-height: 1.35; }
+  h2 { margin: 40px 0 12px; font-size: 20px; }
+  h3 { margin: 24px 0 8px; font-size: 17px; }
+  p { margin: 10px 0; }
+  .lead { color: #3d434b; }
+  ol, ul { padding-left: 24px; margin: 10px 0; }
+  li { margin: 8px 0; }
+  code {
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: #f2f4f6;
+    font-size: 13px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    word-break: break-all;
+  }
+  a { color: #06a552; }
+  .url-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 16px 0;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fafbfc;
+  }
+  .url-box span { color: var(--muted); font-size: 14px; }
+  .url-box a {
+    font-weight: 600;
+    text-decoration: none;
+    word-break: break-all;
+  }
+  .copy {
+    margin-left: auto;
+    padding: 6px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--text);
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .copy:active { background: #f2f4f6; }
+  .tip {
+    margin: 14px 0;
+    padding: 12px 16px;
+    border-left: 3px solid var(--green);
+    border-radius: 0 10px 10px 0;
+    background: var(--soft);
+    color: #2f4a3c;
+    font-size: 14px;
+  }
+  .warn {
+    margin: 14px 0;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: #fff8f1;
+    color: #7a4a1f;
+    font-size: 14px;
+  }
+  .steps { counter-reset: step; list-style: none; padding: 0; }
+  .steps > li {
+    position: relative;
+    margin: 14px 0;
+    padding-left: 42px;
+  }
+  .steps > li::before {
+    counter-increment: step;
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--green);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 26px;
+    text-align: center;
+  }
+  .steps small { display: block; color: var(--muted); font-size: 14px; }
+  details {
+    margin: 12px 0;
+    padding: 12px 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+  }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { margin: 8px 0 0; color: #3d434b; font-size: 15px; }
+  footer {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 13px;
+  }
+  footer a { color: var(--green); font-weight: 600; text-decoration: none; }
+  @media (max-width: 420px) {
+    h1 { font-size: 24px; }
+    .copy { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+<main class="doc">
+  <div class="brand">
+    <img src="icons/icon-192.png" alt="">
+    <span>热量账本</span>
+  </div>
+
+  <h1>手机上怎么用</h1>
+  <p class="lead">
+    加到主屏幕是手机系统自己的操作，网页没法替你点。下面按机型一步步来，对号入座即可。
+    <strong>不用重新下载，也不用重新登录，加完图标后数据还是原来的。</strong>
+  </p>
+
+  <div class="url-box">
+    <span>当前网址</span>
+    <a id="app-url" href="./">—</a>
+    <button class="copy" id="copy-btn" type="button">复制</button>
+  </div>
+
+  <h2>iPhone（必须用 Safari）</h2>
+  <ol class="steps">
+    <li>
+      用 <strong>Safari</strong> 打开上面的网址
+      <small>微信里扫码打开的，先点右上角「…」→「在 Safari 中打开」。</small>
+    </li>
+    <li>
+      点屏幕<strong>底部中间的「分享」按钮</strong>（一个方框、里面一支向上箭头）
+      <small>如果底部没有工具栏，轻点一下屏幕底部，工具栏就会出来。</small>
+    </li>
+    <li>在弹出的菜单里往下滑，找到 <strong>「添加到主屏幕」</strong>，点它。</li>
+    <li>名称默认是「热量账本」，点右上角 <strong>「添加」</strong>。</li>
+    <li>回到桌面，往右滑到最后一页，就能看到绿色的苹果图标了。</li>
+  </ol>
+  <div class="warn">
+    iPhone 上的 Chrome、微信内置浏览器<strong>都没有</strong>「添加到主屏幕」这个功能，一定要用 Safari。
+  </div>
+
+  <h2>安卓（Chrome / Edge / 系统浏览器）</h2>
+  <ol class="steps">
+    <li>
+      用 <strong>Chrome</strong> 打开上面的网址
+      <small>微信里打开的，点右上角「…」→「在浏览器打开」。</small>
+    </li>
+    <li>点右上角 <strong>「⋮」</strong>（三个点）。</li>
+    <li>选 <strong>「添加到主屏幕」</strong> 或 <strong>「安装应用」</strong>（不同版本叫法不一样，看到哪个点哪个）。</li>
+    <li>弹窗点 <strong>「添加」</strong> / <strong>「安装」</strong>。</li>
+    <li>桌面就会出现图标，有的手机在「所有应用」里，需要自己拖到桌面。</li>
+  </ol>
+
+  <h2>其他浏览器</h2>
+  <ul>
+    <li><strong>Edge</strong>：底部或右上「…」→「添加到手机」→ 添加</li>
+    <li><strong>小米 / 华为 / OPPO 自带浏览器</strong>：菜单 →「添加到桌面」/「添加快捷方式」</li>
+    <li><strong>夸克、UC</strong>：菜单 →「添加到桌面」</li>
+  </ul>
+
+  <h2>常见问题</h2>
+
+  <details>
+    <summary>加了图标，打开是空白或者旧样子？</summary>
+    <p>先彻底关掉图标再打开一次。还是不行就删掉图标，用浏览器重新打开网址（下拉刷新一下），再重新「添加到主屏幕」。网页更新后，图标一般会自动加载新版本。</p>
+  </details>
+
+  <details>
+    <summary>数据会同步到别的手机吗？</summary>
+    <p>不会。记录只存在这台手机的浏览器本地，换手机、换浏览器、清除浏览器数据都会看不到。想多设备同步，需要接云端数据库（可以后面加）。</p>
+  </details>
+
+  <details>
+    <summary>断网还能用吗？</summary>
+    <p>可以。用 https 网址打开过一次后，网页会被缓存到本地，之后没网也能打开、能记录；等有网了数据自动在本地保留。局域网 IP（http://192.168.x.x）方式不具备离线能力。</p>
+  </details>
+
+  <details>
+    <summary>怎么分享给别人？</summary>
+    <p>把这个网址直接发给对方，或者让对方扫你的浏览器二维码。对方用自己的手机打开、加到主屏幕即可，数据各自独立。</p>
+  </details>
+
+  <details>
+    <summary>想换个名字或图标？</summary>
+    <p>加到主屏幕时第 4 步可以改名称；图标是网页里定义好的，想换需要改代码里的 <code>manifest.json</code> 和图标文件。</p>
+  </details>
+
+  <footer>
+    <a href="./">← 打开热量账本</a>
+    <p>热量数据仅作日常估算参考，不构成医疗或营养建议。</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var url = location.href.split('?')[0].split('#')[0].replace(/guide\.html$/, '');
+  var link = document.getElementById('app-url');
+  link.textContent = url;
+  link.href = url;
+
+  document.getElementById('copy-btn').addEventListener('click', function () {
+    var done = function () {
+      var btn = document.getElementById('copy-btn');
+      btn.textContent = '已复制';
+      setTimeout(function () { btn.textContent = '复制'; }, 1500);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done).catch(function () {});
+      return;
+    }
+    var input = document.createElement('textarea');
+    input.value = url;
+    document.body.appendChild(input);
+    input.select();
+    try { document.execCommand('copy'); done(); } catch (err) {}
+    document.body.removeChild(input);
+  });
+})();
+</script>
+</body>
+</html>
