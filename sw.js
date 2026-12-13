@@ -1,5 +1,5 @@
 /* 热量账本 · 离线缓存 */
-var CACHE = 'yyk-v1';
+var CACHE = 'yyk-v2';
 
 var ASSETS = [
   './',
